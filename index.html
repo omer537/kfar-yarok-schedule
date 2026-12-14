@@ -281,6 +281,7 @@
   .exams-panel summary { cursor: pointer; list-style: none; }
   .exams-panel summary::-webkit-details-marker { display: none; }
   .xcount { font-weight: 600; color: var(--ink-3); margin-inline-start: 8px; }
+  .daypicker { display: none; }
 
   /* מסך מחשב: כל השבוע בשורה אחת, בלי גלילה */
   @media (min-width: 1100px) {
@@ -360,6 +361,77 @@
     .exams-panel { display: block; }
     .exams-panel summary { display: none; }
   }
+
+  /* טלפון: יום אחד בכל פעם. לא נוגע בפריסת המחשב */
+  @media (max-width: 700px) {
+    .page { padding: 12px 12px 28px; }
+    .mast { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+    .top { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+    .top > div { display: flex; flex-direction: column; gap: 0; min-width: 0; flex: 1; }
+    .top h1 { font-size: 20px; line-height: 1.15; }
+    .top .sub { margin: 0; font-size: 13px; }
+    .logo { height: auto; width: auto; max-height: 34px; max-width: 78px; margin: 0; flex: none; }
+    .weekbar { margin: 0; gap: 8px; }
+    .week-title h2 { font-size: 16px; }
+    .week-tag { height: 28px; padding: 0 10px; font-size: 13px; }
+    .week-nav { gap: 6px; }
+    .btn { height: 40px; min-height: 40px; padding: 0 12px; font-size: 14px; }
+    .btn.round { width: 40px; }
+    .highlights { margin: 0; padding: 10px 12px; }
+    .highlights h2 { font-size: 15px; }
+    .highlights p { font-size: 15px; }
+    .daypicker {
+      display: flex; position: sticky; top: 0; z-index: 4;
+      gap: 6px; margin: 0 0 10px; padding: 8px 0 10px;
+      background: var(--bg);
+    }
+    .daybtn {
+      flex: 1 1 0; min-width: 0; min-height: 52px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+      color: var(--navy); font: inherit; cursor: pointer; padding: 4px 2px;
+    }
+    .daybtn b { font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .daybtn small { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+    .daybtn em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--navy); }
+    .daybtn.is-today:not(.is-on) { border-color: var(--navy); }
+    .daybtn.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .daybtn.is-on small, .daybtn.is-on em { color: rgba(255, 255, 255, 0.88); }
+    .layout { display: block; }
+    .days, .layout .days { display: block; }
+    .day { display: none; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .day.is-on { display: block; }
+    .day-head h3 { font-size: 22px; }
+    .day-head .date { font-size: 14px; }
+    .whenline {
+      margin: 8px 0 12px; padding: 8px 10px; gap: 6px 10px;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 13px;
+    }
+    .whenbit bdi { font-size: 15px; }
+    .sec { margin: 14px 0 8px; font-size: 13px; color: var(--ink-2); }
+    .names { gap: 8px; }
+    .who {
+      flex-direction: column; align-items: flex-start; gap: 8px;
+      padding: 12px 14px; border-radius: 14px; background: #fff;
+      border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(40, 41, 97, 0.05);
+    }
+    .who-name { font-size: 18px; line-height: 1.3; }
+    .who .flag { font-size: 13px; }
+    .subjs { flex-basis: auto; gap: 6px; }
+    .subj { font-size: 13px; min-height: 24px; padding: 2px 8px; }
+    .who.out { background: var(--c-fill); border-color: #f3cfc4; box-shadow: none; }
+    .who.teacher { box-shadow: 0 4px 14px rgba(40, 41, 97, 0.05); }
+    .notes li { font-size: 14px; }
+    .exams-panel { margin-top: 16px; border-radius: 14px; }
+    .exams-panel summary { min-height: 48px; padding: 8px 14px; font-size: 16px; }
+    #xBody { display: block; padding: 0 12px 12px; }
+    #xBody .xday { display: none; min-width: 0; padding: 0; }
+    #xBody .xday.is-on { display: block; }
+    .xday h3 { font-size: 15px; }
+    .xlist li { font-size: 15px; line-height: 1.4; }
+    .xbtn { height: 32px; padding: 0 12px; font-size: 13px; }
+    .stamp { margin-top: 12px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -394,6 +466,8 @@
     <div id="hlText"></div>
   </section>
 
+  <nav class="daypicker" id="dayPicker" aria-label="בחירת יום"></nav>
+
   <div class="layout">
     <main class="days" id="days">
       <p class="state">טוען את המערכת…</p>
@@ -416,6 +490,7 @@
   <ul>
     <li>הדף נפתח על השבוע הנוכחי. מיום חמישי בבוקר הוא עובר לשבוע הבא. הכפתורים למעלה מעבירים בין שבועות.</li>
     <li>ליד כל שם מופיעות תגיות המקצועות שכתובות ליד השם בטאב השבועי. בלי מקצוע לא מופיעה תגית.</li>
+    <li>בטלפון מוצג יום אחד. הכפתורים למעלה עוברים בין הימים, והדף נפתח על היום. אם היום אינו יום לימודים, נפתח יום הלימודים הבא.</li>
         <li>מה שמופיע בכתום הוא שינוי לשבוע הזה: שם מחוק לא מגיע, שם צבוע מגיע במיוחד.</li>
     <li>מבחן עם התווית «חומר» הוא לחיץ, ופותח את החומר להכנה.</li>
     <li>בצד מופיעה רשימת מבחני השבוע לפי ימים, כולל ראשון של השבוע הבא. מבחן עם כפתור «חומר» פותח את חומר ההכנה.</li>
@@ -451,6 +526,11 @@ let weeks = {};
 let starts = [];
 let defaultStart = null;
 let shownStart = null;
+let selectedDay = 0;
+let shownDays = [];
+let preferToday = true;
+const DAY_SHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+const mobileQuery = window.matchMedia('(max-width: 700px)');
 
 /* ── תאריכים (תמיד ב-UTC כדי שלא יהיו הפתעות של שעון קיץ) ── */
 const toUTC = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
@@ -739,7 +819,7 @@ function dayHtml(d, i, start, laterHtml) {
   const holiday = list(d, 'events').some(x => /חופשה/.test(x.t));
   const { fellows: people, teachers, notes } = teamWithChanges(d);
 
-  let html = '<section class="day d' + i + '" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
+  let html = '<section class="day d' + i + '" data-i="' + i + '" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
     '<header class="day-head"><h3>' + DAYS[i] + '<span class="date"><bdi dir="ltr">' + dm(date) + '</bdi></span></h3>' +
     (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header>' + slotsHtml(i);
 
@@ -767,7 +847,7 @@ function examPanelHtml(start, byIndex) {
   const nextExams = ns ? list(ns, 'exams').filter(x => !blocked(x.t)) : [];
   if (nextExams.length) groups.push({ t: start + 7 * DAY_MS, exams: nextExams, next: true });
   if (!groups.length) return '<p class="xnone">אין מבחנים השבוע.</p>';
-  return groups.map(g => '<section class="xday"><h3>' + DAYS[weekday(g.t)] +
+  return groups.map(g => '<section class="xday" data-i="' + weekday(g.t) + '"' + (g.next ? ' data-next="1"' : '') + '><h3>' + DAYS[weekday(g.t)] +
     '<span class="date"><bdi dir="ltr">' + dm(g.t) + '</bdi></span>' + (g.next ? '<span class="next">שבוע הבא</span>' : '') + '</h3>' +
     '<ul class="xlist">' + g.exams.map(x => {
       const url = safeUrl(x.l);
@@ -813,7 +893,69 @@ function render() {
   document.getElementById('xBody').innerHTML = examPanelHtml(shownStart, byIndex);
   const examCount = document.querySelectorAll('#xBody .xlist li').length;
   document.getElementById('xCount').textContent = examCount ? examCount + ' מבחנים' : '';
+  document.getElementById('xTitle').textContent = 'מבחני השבוע';
   document.getElementById('examPanel').hidden = false;
+  if (preferToday || shown.indexOf(selectedDay) < 0) selectedDay = schoolDay(shown, shownStart);
+  preferToday = false;
+  shownDays = shown;
+  paintDayPicker();
+  syncMobile();
+}
+
+/* יום הלימודים להצגה בטלפון: היום אם הוא בטאב, אחרת יום הלימודים הבא, ואם אין — הראשון בשבוע המוצג */
+function schoolDay(shown, start) {
+  const todayIndex = Math.round((nowInIsrael().day - start) / DAY_MS);
+  if (shown.indexOf(todayIndex) >= 0) return todayIndex;
+  const later = shown.filter(i => i > todayIndex);
+  return later.length ? later[0] : shown[0];
+}
+
+function paintDayPicker() {
+  const nav = document.getElementById('dayPicker');
+  if (!nav) return;
+  const todayIndex = Math.round((nowInIsrael().day - shownStart) / DAY_MS);
+  nav.innerHTML = shownDays.map(i => {
+    const on = i === selectedDay;
+    const today = i === todayIndex;
+    return '<button type="button" class="daybtn' + (on ? ' is-on' : '') + (today ? ' is-today' : '') +
+      '" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + DAY_SHORT[i] +
+      '</b><small><bdi dir="ltr">' + dm(shownStart + i * DAY_MS) + '</bdi></small>' +
+      (today ? '<em>היום</em>' : '') + '</button>';
+  }).join('');
+}
+
+function syncMobile() {
+  const narrow = mobileQuery.matches;
+  document.querySelectorAll('.day').forEach(el => {
+    el.classList.toggle('is-on', Number(el.dataset.i) === selectedDay);
+  });
+  document.querySelectorAll('#xBody .xday').forEach(el => {
+    el.classList.toggle('is-on', !el.dataset.next && Number(el.dataset.i) === selectedDay);
+  });
+  if (!narrow) {
+    document.getElementById('xTitle').textContent = 'מבחני השבוע';
+    const all = document.querySelectorAll('#xBody .xlist li').length;
+    document.getElementById('xCount').textContent = all ? all + ' מבחנים' : '';
+    return;
+  }
+  const n = document.querySelectorAll('#xBody .xday.is-on .xlist li').length;
+  document.getElementById('xTitle').textContent = 'מבחני היום';
+  document.getElementById('xCount').textContent = n ? n + ' מבחנים' : 'אין מבחנים';
+}
+
+function selectDay(i) {
+  if (shownDays.indexOf(i) < 0) return;
+  selectedDay = i;
+  preferToday = false;
+  paintDayPicker();
+  syncMobile();
+}
+
+function stepDay(dir) {
+  const idx = shownDays.indexOf(selectedDay);
+  const next = shownDays[idx + dir];
+  if (next == null) return;
+  selectDay(next);
 }
 
 function move(dir) {
@@ -856,7 +998,22 @@ async function load() {
 
 document.getElementById('prevBtn').addEventListener('click', () => data && move(-1));
 document.getElementById('nextBtn').addEventListener('click', () => data && move(1));
-document.getElementById('homeBtn').addEventListener('click', () => { if (data) { shownStart = defaultStart.start; render(); } });
+document.getElementById('homeBtn').addEventListener('click', () => { if (data) { preferToday = true; shownStart = defaultStart.start; render(); } });
+document.getElementById('dayPicker').addEventListener('click', e => {
+  const btn = e.target.closest('.daybtn');
+  if (btn) selectDay(Number(btn.dataset.i));
+});
+const daySwipe = document.getElementById('days');
+let swipeX = null;
+daySwipe.addEventListener('touchstart', e => { swipeX = e.changedTouches[0].clientX; }, { passive: true });
+daySwipe.addEventListener('touchend', e => {
+  if (swipeX == null || !mobileQuery.matches) return;
+  const dx = e.changedTouches[0].clientX - swipeX;
+  swipeX = null;
+  if (Math.abs(dx) < 48) return;
+  stepDay(dx < 0 ? 1 : -1);
+});
+mobileQuery.addEventListener('change', () => { if (data) { paintDayPicker(); syncMobile(); } });
 const help = document.getElementById('help');
 document.getElementById('helpBtn').addEventListener('click', () => help.showModal());
 document.getElementById('helpClose').addEventListener('click', () => help.close());
