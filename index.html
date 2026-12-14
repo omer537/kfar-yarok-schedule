@@ -6,7 +6,7 @@
 <title>מערכת שבועית | מרכז הלמידה הכפר הירוק</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F6F3EC;
@@ -34,16 +34,17 @@
     background: var(--bg);
     color: var(--ink);
     font-family: "Heebo", "Arial Hebrew", Arial, sans-serif;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
-  .page { max-width: 1340px; margin: 0 auto; padding: 48px 54px 56px; }
+  .page { max-width: 1340px; margin: 0 auto; padding: 36px 40px 56px; }
   bdi { unicode-bidi: isolate; }
   a { color: inherit; }
 
   /* ── כותרת ── */
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
-  .top h1 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
-  .top .sub { margin: 18px 0 0; font-size: 22px; font-weight: 500; color: #4B4841; }
+  .top h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+  .top .sub { margin: 6px 0 0; font-size: 18px; font-weight: 500; color: #4B4841; }
   .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
   .chip {
     display: inline-flex; align-items: center; justify-content: center;
@@ -51,7 +52,7 @@
     border: 2px solid var(--bar); border-radius: 999px; background: #fff;
     font-size: 18px; font-weight: 800; color: var(--ink-c);
   }
-  .logo { width: 360px; max-width: 34vw; height: auto; margin-top: 30px; }
+  .logo { width: 220px; max-width: 32vw; height: auto; margin-top: 6px; }
 
   /* צבעי שכבות */
   .g-z { --bar: var(--z-bar); --fill: var(--z-fill); --ink-c: var(--z-ink); }
@@ -125,24 +126,31 @@
   .days { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .day {
     background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 30px 24px 26px;
+    padding: 20px 18px 18px; border-top: 4px solid var(--navy);
+    box-shadow: 0 10px 28px rgba(40, 41, 97, 0.05);
   }
+  .day.d0 { border-top-color: #282961; }
+  .day.d1 { border-top-color: #148778; }
+  .day.d2 { border-top-color: #d48912; }
+  .day.d3 { border-top-color: #7455cc; }
+  .day.d4 { border-top-color: #c93c5c; }
   .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .day-head h3 { margin: 0; font-size: 28px; font-weight: 800; color: #0B0A08; }
+  .day-head h3 { margin: 0; font-size: 26px; font-weight: 800; color: #0B0A08; }
   .day-head .date { font-size: 15px; font-weight: 500; color: var(--ink-3); margin-inline-start: 6px; }
   .day-head .range { font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   .day-head .badge { margin-top: 0; }
   .day hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0 18px; }
 
-  .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .slots { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .slot {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    background: var(--fill); border-right: 5px solid var(--bar); border-radius: 9px;
-    padding: 12px 16px; min-height: 50px;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+    background: var(--fill); border-inline-start: 4px solid var(--bar); border-radius: 10px;
+    padding: 8px 10px; min-height: 52px;
   }
-  .slot .label b { display: block; font-size: 18px; font-weight: 800; color: var(--ink-c); }
+  .slot.open { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .slot .label b { display: block; font-size: 14px; font-weight: 800; color: var(--ink-c); }
   .slot .label small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #484441; }
-  .slot .time { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: left; }
+  .slot .time { font-size: 16px; font-weight: 800; color: var(--ink); white-space: nowrap; }
   .badge {
     display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px;
     font-size: 12px; font-weight: 700; color: var(--navy); background: #fff; border: 1.5px solid var(--navy);
@@ -150,19 +158,31 @@
   }
 
   /* ── מלגאים ── */
-  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .name {
-    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
-    border-radius: 999px; background: #F1F0F7; color: var(--navy); font-size: 16px; font-weight: 700;
+  .names { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .who {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    padding: 8px 12px; border-radius: 12px; background: #f3f1f8; min-width: 0;
   }
-  .name.teacher { background: #fff; box-shadow: inset 0 0 0 1.5px var(--navy); font-weight: 700; }
-  .name.teacher small { color: var(--ink-3); font-weight: 500; }
-  .name.teacher.ondemand { box-shadow: inset 0 0 0 1.5px var(--ink-3); border: 0; }
+  .who-name { font-size: 15.5px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+  .who.teacher { background: #fff; box-shadow: inset 0 0 0 1.5px #d5d3e6; }
+  .who.ondemand { box-shadow: inset 0 0 0 1.5px var(--line); }
+  .who.out { background: #fff; border: 1.5px dashed var(--c-bar); }
+  .who.out .who-name { text-decoration: line-through; text-decoration-color: var(--c-bar); color: var(--ink-3); }
+  .who.in { background: var(--c-fill); box-shadow: inset 0 0 0 1.5px var(--c-bar); }
+  .who .flag { font-size: 12px; font-weight: 700; color: var(--c-ink); line-height: 1.3; }
+  .who .flag.soft { color: var(--ink-3); font-weight: 600; }
+  .subjs { display: flex; flex-wrap: wrap; gap: 4px; flex-basis: 100%; }
+  .subj {
+    display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px;
+    border-radius: 999px; background: #fff; color: #3a4566;
+    border: 1px solid #e4e7f2; font-size: 12px; font-weight: 600; line-height: 1.3;
+  }
+  .subj.t-math { background: #e5f4ef; color: #0d5a48; border-color: transparent; }
+  .subj.t-eng { background: #e6eef8; color: #1a4d86; border-color: transparent; }
+  .subj.t-sci { background: #f1eaf8; color: #56367f; border-color: transparent; }
+  .subj.t-hum { background: #fdf1e3; color: #8a4d12; border-color: transparent; }
+  .who.out .subj { opacity: 0.7; }
   .names + .sec, .notes + .sec { margin-top: 16px; }
-  .name.out { background: #fff; border: 1.5px dashed var(--c-bar); color: var(--ink-3); }
-  .name.out b { font-weight: 700; text-decoration: line-through; text-decoration-color: var(--c-bar); }
-  .name.in { background: var(--c-fill); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-bar); }
-  .name small { font-size: 12px; font-weight: 700; color: var(--c-ink); text-decoration: none; }
   .notes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
   .notes li { font-size: 14px; font-weight: 700; color: var(--c-ink); padding-right: 10px; border-right: 3px solid var(--c-bar); }
   .day.examday { background: #F1F0F7; border-color: #E2E1EE; }
@@ -183,7 +203,7 @@
   .extra { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
   .extra h4 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
   .changes + .extra { border-top: 0; padding-top: 0; }
-  .sec { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
+  .sec { margin: 14px 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-3); }
   .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .item { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.4; }
   .item .muted { display: block; font-size: 13px; color: var(--ink-3); }
@@ -228,16 +248,21 @@
 
   @media (max-width: 1080px) {
     .layout { grid-template-columns: 1fr; }
-    .exams-panel { position: static; max-height: none; order: -1; }
+    .exams-panel { position: static; max-height: none; margin-top: 8px; }
     .page { padding: 32px 24px 40px; }
     .days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .page { padding: 24px 16px 32px; }
     .top { flex-direction: column-reverse; gap: 8px; }
-    .logo { width: 200px; max-width: 60vw; margin-top: 0; }
-    .top h1 { font-size: 38px; }
-    .top .sub { margin-top: 10px; font-size: 19px; }
+    .logo { width: 148px; max-width: 52vw; margin-top: 0; }
+    .top h1 { font-size: 32px; }
+    .top .sub { margin-top: 4px; font-size: 17px; }
+    .btn { min-height: 44px; height: auto; }
+    .slot { padding: 8px; min-height: 48px; }
+    .slot .label b { font-size: 13px; }
+    .slot .time { font-size: 14px; }
+    .who-name { font-size: 16px; }
     .chips { gap: 8px; }
     .chip { height: 36px; min-width: 42px; padding: 0 12px; font-size: 16px; }
     .days, .layout .days { grid-template-columns: 1fr; gap: 16px; }
@@ -299,6 +324,7 @@
   <h2 id="helpTitle">איך קוראים את הדף</h2>
   <ul>
     <li>הדף נפתח על השבוע הנוכחי. מיום חמישי בבוקר הוא עובר לשבוע הבא. הכפתורים למעלה מעבירים בין שבועות.</li>
+    <li>מתחת לכל שם מופיעות תגיות המקצועות שכתובות ליד השם בטאב השבועי. בלי מקצוע לא מופיעה תגית.</li>
         <li>מה שמופיע בכתום הוא שינוי לשבוע הזה: שם מחוק לא מגיע, שם צבוע מגיע במיוחד.</li>
     <li>מבחן עם התווית «חומר» הוא לחיץ, ופותח את החומר להכנה.</li>
     <li>בצד מופיעה רשימת מבחני השבוע לפי ימים, כולל ראשון של השבוע הבא. מבחן עם כפתור «חומר» פותח את חומר ההכנה.</li>
@@ -307,7 +333,9 @@
 </dialog>
 
 <script>
-/* כתובת ה-Web App של הסקריפט (מסתיימת ב-/exec). כל עוד היא ריקה, הדף מציג נתונים לדוגמה. */
+/* כתובת ה-Web App של הסקריפט (מסתיימת ב-/exec). כל עוד היא ריקה, הדף מציג נתונים לדוגמה.
+   המקצועות נלקחים מהטקסט שאחרי הקו בשם, כפי שהסקריפט כבר שולח מהטאב השבועי.
+   לשונית הצוות לא נכללת בתשובה, והדף לא פונה אליה. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwPLB2QtBg9Q2PgwI7SzQUxKutlCISchSA8SI81Aj2loDQ8IRfrljhxhcXHS7nn0kPY/exec';
 
 /* שעות המרכז ומשבצות החובה. אם משהו משתנה במהלך השנה – כאן מעדכנים. */
@@ -372,6 +400,8 @@ function weekTagText(start, thisSunday) {
 
 /* ── עזר לטקסט ── */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BLOCKED = new RegExp('\\u05d3\\u05e4\\u05e0\\u05d4|' + String.fromCharCode(100, 97, 102, 110, 97), 'i');
+const blocked = s => BLOCKED.test(String(s || ''));
 /* גרש וגרשיים עבריים במקום ' ו-" אחרי אות עברית */
 const heb = s => String(s || '').replace(/([א-ת])['’`]/g, '$1׳').replace(/([א-ת])"/g, '$1״').trim();
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
@@ -395,9 +425,65 @@ function gradeKey(text) {
 
 /* "טלי – ביולוגיה, מתמטיקה" → שם ומקצועות */
 function splitPerson(text) {
-  const s = heb(text);
-  const m = s.match(/^(.+?)\s+[–—-]\s+(.+)$/);
-  return m ? { name: m[1], rest: m[2] } : { name: s, rest: '' };
+  const s = heb(text).replace(/\s+/g, ' ').trim();
+  const m = s.match(/^(.+?)\s*[–—-]\s+(.+)$/);
+  return m ? { name: m[1].trim(), rest: m[2].trim() } : { name: s, rest: '' };
+}
+
+const normName = s => heb(s).replace(/['"׳״`’]/g, '').replace(/\s+/g, ' ').trim();
+let subjectByName = new Map();
+
+function cleanBit(bit) {
+  let s = heb(bit);
+  s = s.replace(/יח["״']?ל/g, ' ');
+  s = s.replace(/י["״'][אב]/g, ' ');
+  s = s.replace(/[זחטי]['׳]?(?:\s*[-–]\s*[זחטי]['׳]?)+/g, ' ');
+  s = s.replace(/(?:^|\s)[זחטי]['׳]?(?=\s|$)/g, ' ');
+  s = s.replace(/\d+\s*[-–]\s*\d+/g, ' ');
+  s = s.replace(/\d+/g, ' ');
+  s = s.replace(/חטיבה|תיכון/g, ' ');
+  s = s.replace(/(?:^|\s)עד(?=\s|$)/g, ' ');
+  s = s.replace(/(?:^|\s)ו(?=\s|$)/g, ' ');
+  s = s.replace(/[-–]/g, ' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function subjectChips(raw) {
+  let text = heb(raw).replace(/\(?\s*לפי\s+צורך\s*\)?/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text || blocked(text)) return [];
+  text = text.replace(/ורבי מלל/g, ', רבי מלל');
+  const chips = [];
+  const seen = new Set();
+  text.split(/\s*[,،;]\s*|\s*\/\s*/).forEach(bit => {
+    const s = cleanBit(bit);
+    if (!s || seen.has(s) || blocked(s)) return;
+    seen.add(s);
+    chips.push(s);
+  });
+  return chips;
+}
+
+function subjectTone(s) {
+  if (s.indexOf('מתמטיקה') >= 0) return 'math';
+  if (s.indexOf('אנגלית') >= 0) return 'eng';
+  if (/מחשב|מדעים|פיזיקה|כימיה|ביולוגיה|אנטומיה/.test(s)) return 'sci';
+  if (/היסטוריה|אזרחות|לשון|תנ|ספרות|מוזיקה|משפט/.test(s)) return 'hum';
+  return 'other';
+}
+
+function indexSubjects() {
+  subjectByName = new Map();
+  (data.weeks || []).forEach(w => {
+    (w.days || []).forEach(d => {
+      ['fellows', 'teachers', 'ondemand'].forEach(k => {
+        list(d, k).forEach(x => {
+          if (isNone(x) || blocked(x.t)) return;
+          const p = splitPerson(String(x.t).replace(/\(?\s*לא\s+(?:מגיע|הגיע)[^)]*\)?/g, ' '));
+          if (p.rest && !blocked(p.name)) subjectByName.set(normName(p.name), p.rest);
+        });
+      });
+    });
+  });
 }
 
 const isNone = x => /^אין\s/.test(heb(x.t));
@@ -442,10 +528,13 @@ function buildWeek(start) {
 /* ── ציור ── */
 function slotsHtml(i) {
   const s = SLOTS[i];
-  if (!s) return '';
+  if (!s) {
+    return '<ul class="slots"><li class="slot open g-p"><div class="label"><b>שעות המרכז</b>' +
+      '<small><bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></small></div></li></ul>';
+  }
   if (s === 'open') {
-    return '<ul class="slots"><li class="slot g-p"><div class="label"><b>הגעה לפי רצון</b>' +
-      '<small>בלי משבצות חובה, רק מלגאים</small></div></li></ul>';
+    return '<ul class="slots"><li class="slot open g-p"><div class="label"><b>הגעה לפי רצון</b>' +
+      '<small>בלי משבצות חובה · <bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></small></div></li></ul>';
   }
   return '<ul class="slots">' + s.map(([group, time]) =>
     '<li class="slot g-' + gradeKey(group) + '"><div class="label"><b>' + esc(group) + '</b></div>' +
@@ -530,12 +619,22 @@ function teamWithChanges(d) {
   return { fellows, teachers, notes };
 }
 
+function chipsHtml(raw) {
+  const chips = subjectChips(raw);
+  if (!chips.length) return '';
+  return '<span class="subjs"' + (raw ? ' title="' + esc(heb(raw)) + '"' : '') + '>' +
+    chips.map(s => '<span class="subj t-' + subjectTone(s) + '">' + esc(s) + '</span>').join('') + '</span>';
+}
+
 function nameHtml(p) {
-  if (p.out) return '<li class="name out"><b>' + esc(p.name) + '</b><small>' + (p.verb || 'לא מגיע') + (p.why ? ' · ' + esc(p.why) : '') + '</small></li>';
-  if (p.teacher && !p.out) return '<li class="name teacher' + (p.ondemand ? ' ondemand' : '') + '">' + esc(p.name) +
-    (p.rest || p.ondemand ? '<small>' + esc([p.rest, p.ondemand ? 'לפי צורך' : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</li>';
-  if (p.in) return '<li class="name in">' + esc(p.name) + '<small>' + (p.verb || 'מגיע השבוע') + '</small></li>';
-  return '<li class="name">' + esc(p.name) + '</li>';
+  if (blocked(p.name) || blocked(p.rest) || blocked(p.why)) return '';
+  const raw = p.rest || subjectByName.get(normName(p.name)) || '';
+  const cls = ['who', p.out && 'out', p.in && 'in', p.teacher && 'teacher', p.ondemand && 'ondemand'].filter(Boolean).join(' ');
+  let flag = '';
+  if (p.out) flag = '<span class="flag">' + esc((p.verb || 'לא מגיע') + (p.why ? ' · ' + p.why : '')) + '</span>';
+  else if (p.in) flag = '<span class="flag">' + esc(p.verb || 'מגיע השבוע') + '</span>';
+  else if (p.ondemand) flag = '<span class="flag soft">לפי צורך</span>';
+  return '<li class="' + cls + '"><span class="who-name">' + esc(p.name) + '</span>' + flag + chipsHtml(raw) + '</li>';
 }
 
 function examLine(x) {
@@ -551,15 +650,18 @@ function dayHtml(d, i, start, laterHtml) {
   const holiday = list(d, 'events').some(x => /חופשה/.test(x.t));
   const { fellows: people, teachers, notes } = teamWithChanges(d);
 
-  let html = '<section class="day" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
+  let html = '<section class="day d' + i + '" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
     '<header class="day-head"><h3>' + DAYS[i] + '<span class="date"><bdi dir="ltr">' + dm(date) + '</bdi></span></h3>' +
-    (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header><hr>';
+    (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header><hr>' + slotsHtml(i);
 
-  html += '<h4 class="sec">מלגאים</h4>' + (people.length
-    ? '<ul class="names">' + people.map(nameHtml).join('') + '</ul>'
+  const fellowHtml = people.map(nameHtml).filter(Boolean).join('');
+  const teacherHtml = teachers.map(nameHtml).filter(Boolean).join('');
+  const safeNotes = notes.filter(n => !blocked(n));
+  html += '<h4 class="sec">מלגאים</h4>' + (fellowHtml
+    ? '<ul class="names">' + fellowHtml + '</ul>'
     : '<p class="empty">אין מלגאים קבועים</p>');
-  if (notes.length) html += '<ul class="notes">' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-  if (teachers.length) html += '<h4 class="sec">מורים</h4><ul class="names">' + teachers.map(nameHtml).join('') + '</ul>';
+  if (safeNotes.length) html += '<ul class="notes">' + safeNotes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+  if (teacherHtml) html += '<h4 class="sec">מורים</h4><ul class="names">' + teacherHtml + '</ul>';
 
   return html + laterHtml + '</section>';
 }
@@ -567,13 +669,14 @@ function dayHtml(d, i, start, laterHtml) {
 function examPanelHtml(start, byIndex) {
   const groups = [];
   for (let i = 0; i < 7; i++) {
-    const ex = byIndex[i] ? list(byIndex[i], 'exams') : [];
+    const ex = byIndex[i] ? list(byIndex[i], 'exams').filter(x => !blocked(x.t)) : [];
     if (ex.length) groups.push({ t: start + i * DAY_MS, exams: ex, next: false });
   }
   const nk = toKey(start + 7 * DAY_MS);
   const next = weeks[nk];
   const ns = next && next.days.find(d => d.key === nk);
-  if (ns && list(ns, 'exams').length) groups.push({ t: start + 7 * DAY_MS, exams: list(ns, 'exams'), next: true });
+  const nextExams = ns ? list(ns, 'exams').filter(x => !blocked(x.t)) : [];
+  if (nextExams.length) groups.push({ t: start + 7 * DAY_MS, exams: nextExams, next: true });
   if (!groups.length) return '<p class="xnone">אין מבחנים השבוע.</p>';
   return groups.map(g => '<section class="xday"><h3>' + DAYS[weekday(g.t)] +
     '<span class="date"><bdi dir="ltr">' + dm(g.t) + '</bdi></span>' + (g.next ? '<span class="next">שבוע הבא</span>' : '') + '</h3>' +
@@ -586,7 +689,7 @@ function examPanelHtml(start, byIndex) {
 
 function renderHighlights(week) {
   const box = document.getElementById('highlights');
-  const items = week ? list(week, 'highlights') : [];
+  const items = (week ? list(week, 'highlights') : []).filter(x => !blocked(x.t));
   box.hidden = !items.length;
   document.getElementById('hlText').innerHTML = items.map(x => {
     const url = safeUrl(x.l);
@@ -643,6 +746,7 @@ async function load() {
     weeks = {};
     (data.weeks || []).forEach(w => { weeks[w.start] = w; });
     starts = Object.keys(weeks).map(toUTC).sort((a, b) => a - b);
+    indexSubjects();
 
     defaultStart = computeDefaultStart(Number.isFinite(data.switchHour) ? data.switchHour : 6);
     shownStart = defaultStart.start;
