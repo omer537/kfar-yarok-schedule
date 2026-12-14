@@ -259,6 +259,8 @@
     .top h1 { font-size: 32px; }
     .top .sub { margin-top: 4px; font-size: 17px; }
     .btn { min-height: 44px; height: auto; }
+    .whenline { font-size: 14px; }
+    .exams-panel summary { min-height: 44px; padding: 8px 12px; font-size: 16px; }
     .slot { padding: 8px; min-height: 48px; }
     .slot .label b { font-size: 13px; }
     .slot .time { font-size: 14px; }
@@ -270,14 +272,99 @@
     .highlights { padding: 18px 20px 20px; }
     .highlights p { font-size: 17px; }
   }
+  .whenline {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+    margin: 2px 0 0; font-size: 12px; line-height: 1.3; color: var(--ink-2);
+  }
+  .whenbit { font-weight: 700; color: var(--ink-c); white-space: nowrap; }
+  .whenbit bdi { font-weight: 800; color: var(--ink); margin-inline-end: 3px; }
+  .exams-panel summary { cursor: pointer; list-style: none; }
+  .exams-panel summary::-webkit-details-marker { display: none; }
+  .xcount { font-weight: 600; color: var(--ink-3); margin-inline-start: 8px; }
+
+  /* מסך מחשב: כל השבוע בשורה אחת, בלי גלילה */
+  @media (min-width: 1100px) {
+    .page { max-width: none; padding: 8px 12px 8px; }
+    .mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .top { align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .top > div { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .top h1 { font-size: 20px; line-height: 1; }
+    .top .sub { margin: 0; font-size: 13px; white-space: nowrap; }
+    .logo { height: 28px; width: auto; max-width: 120px; margin: 0; }
+    .weekbar { margin: 0; gap: 8px; flex: none; }
+    .week-title { gap: 8px; }
+    .week-title h2 { font-size: 16px; }
+    .week-tag { height: 22px; padding: 0 8px; font-size: 12px; }
+    .week-nav { gap: 6px; }
+    .btn { height: 26px; padding: 0 10px; font-size: 12px; border-width: 1.5px; }
+    .btn.round { width: 26px; height: 26px; }
+    .highlights { margin: 6px 0 0; padding: 4px 10px; border-radius: 8px; border-right-width: 4px; }
+    .highlights h2, .highlights p { display: inline; font-size: 12px; line-height: 1.35; }
+    .highlights h2 { margin: 0 8px 0 0; }
+    .layout { display: block; margin-top: 6px; }
+    .days, .layout .days { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+    .day {
+      padding: 6px 8px 5px; border-radius: 10px; border-top-width: 3px;
+      box-shadow: none;
+    }
+    .day-head h3 { font-size: 15px; line-height: 1.2; }
+    .day-head .date { font-size: 12px; }
+    .whenline { font-size: 11px; margin: 1px 0 2px; gap: 1px 6px; }
+    .sec { margin: 4px 0 1px; font-size: 10px; letter-spacing: 0.02em; }
+    .names { gap: 0; }
+    .who {
+      flex-wrap: wrap; align-items: center; gap: 1px 4px;
+      padding: 1px 3px; border-radius: 4px; background: transparent;
+      box-shadow: none; min-height: 0;
+    }
+    .names .who:nth-child(even) { background: rgba(40, 41, 97, 0.035); }
+    .who-name { font-size: 12.5px; line-height: 1.25; font-weight: 700; }
+    .who .flag { font-size: 10px; line-height: 1.2; white-space: nowrap; }
+    .subjs { flex-basis: auto; flex-wrap: wrap; gap: 2px; }
+    .subj { min-height: 0; padding: 0 4px; font-size: 10px; line-height: 1.45; font-weight: 600; }
+    .who.teacher { background: transparent; box-shadow: none; }
+    .who.teacher .who-name { font-weight: 700; }
+    .names .who.teacher:nth-child(even) { background: rgba(40, 41, 97, 0.04); }
+    .who.out {
+      background: var(--c-fill); border: 0;
+      box-shadow: inset 3px 0 0 var(--c-bar);
+    }
+    .who.in { box-shadow: inset 3px 0 0 var(--c-bar); }
+    .notes { margin: 2px 0 0; gap: 1px; }
+    .notes li { font-size: 11px; line-height: 1.3; padding-right: 6px; border-right-width: 2px; }
+    .empty { font-size: 12px; margin: 2px 0; }
+    .badge { margin-top: 0; font-size: 10px; padding: 0 6px; }
+    .exams-panel {
+      position: static; max-height: none; overflow: visible;
+      margin-top: 6px; padding: 0; border-radius: 8px; border-right-width: 4px;
+    }
+    .exams-panel summary {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 26px; padding: 2px 10px; font-size: 12px; font-weight: 800; color: var(--navy);
+    }
+    .exams-panel summary::before { content: "◂"; font-size: 11px; }
+    .exams-panel[open] summary::before { content: "▾"; }
+    .exams-panel .hint { margin: 0; padding: 0 10px 4px; font-size: 11px; }
+    #xBody { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 10px 8px; }
+    .xday { border: 0; padding: 0; min-width: 140px; flex: 1 1 140px; }
+    .xday h3 { font-size: 12px; margin: 0 0 2px; }
+    .xlist { gap: 1px; }
+    .xlist li { font-size: 11px; line-height: 1.3; }
+    .xbtn { height: 18px; padding: 0 8px; font-size: 10px; }
+    .stamp { margin: 4px 0 0; font-size: 11px; line-height: 1.2; }
+  }
+
   @media print {
     .weekbar .week-nav, .demo-note { display: none; }
     body { background: #fff; }
+    .exams-panel { display: block; }
+    .exams-panel summary { display: none; }
   }
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="mast">
   <header class="top">
     <div>
       <h1>מערכת שבועית</h1>
@@ -300,6 +387,7 @@
       <button class="btn round" id="helpBtn" type="button" aria-label="הסבר על הדף">?</button>
     </div>
   </nav>
+  </div>
 
   <section class="highlights" id="highlights" hidden aria-labelledby="hlTitle">
     <h2 id="hlTitle">דגשים</h2>
@@ -310,11 +398,14 @@
     <main class="days" id="days">
       <p class="state">טוען את המערכת…</p>
     </main>
-    <aside class="exams-panel" id="examPanel" aria-labelledby="xTitle" hidden>
-      <h2 id="xTitle">מבחני השבוע</h2>
+    <details class="exams-panel" id="examPanel" hidden>
+      <summary>
+        <span id="xTitle">מבחני השבוע</span>
+        <span class="xcount" id="xCount"></span>
+      </summary>
       <p class="hint">לחיצה על «חומר» פותחת את חומר ההכנה למבחן.</p>
       <div id="xBody"></div>
-    </aside>
+    </details>
   </div>
 
   <p class="stamp" id="stamp"></p>
@@ -324,7 +415,7 @@
   <h2 id="helpTitle">איך קוראים את הדף</h2>
   <ul>
     <li>הדף נפתח על השבוע הנוכחי. מיום חמישי בבוקר הוא עובר לשבוע הבא. הכפתורים למעלה מעבירים בין שבועות.</li>
-    <li>מתחת לכל שם מופיעות תגיות המקצועות שכתובות ליד השם בטאב השבועי. בלי מקצוע לא מופיעה תגית.</li>
+    <li>ליד כל שם מופיעות תגיות המקצועות שכתובות ליד השם בטאב השבועי. בלי מקצוע לא מופיעה תגית.</li>
         <li>מה שמופיע בכתום הוא שינוי לשבוע הזה: שם מחוק לא מגיע, שם צבוע מגיע במיוחד.</li>
     <li>מבחן עם התווית «חומר» הוא לחיץ, ופותח את החומר להכנה.</li>
     <li>בצד מופיעה רשימת מבחני השבוע לפי ימים, כולל ראשון של השבוע הבא. מבחן עם כפתור «חומר» פותח את חומר ההכנה.</li>
@@ -529,16 +620,14 @@ function buildWeek(start) {
 function slotsHtml(i) {
   const s = SLOTS[i];
   if (!s) {
-    return '<ul class="slots"><li class="slot open g-p"><div class="label"><b>שעות המרכז</b>' +
-      '<small><bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></small></div></li></ul>';
+    return '<p class="whenline">שעות המרכז <bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></p>';
   }
   if (s === 'open') {
-    return '<ul class="slots"><li class="slot open g-p"><div class="label"><b>הגעה לפי רצון</b>' +
-      '<small>בלי משבצות חובה · <bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></small></div></li></ul>';
+    return '<p class="whenline">הגעה לפי רצון · <bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></p>';
   }
-  return '<ul class="slots">' + s.map(([group, time]) =>
-    '<li class="slot g-' + gradeKey(group) + '"><div class="label"><b>' + esc(group) + '</b></div>' +
-    '<div class="time"><bdi dir="ltr">' + esc(time) + '</bdi></div></li>').join('') + '</ul>';
+  return '<p class="whenline">' + s.map(([group, time]) =>
+    '<span class="whenbit g-' + gradeKey(group) + '"><bdi dir="ltr">' + esc(time) + '</bdi> ' + esc(group) + '</span>'
+  ).join('') + '</p>';
 }
 
 function personHtml(x) {
@@ -652,7 +741,7 @@ function dayHtml(d, i, start, laterHtml) {
 
   let html = '<section class="day d' + i + '" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
     '<header class="day-head"><h3>' + DAYS[i] + '<span class="date"><bdi dir="ltr">' + dm(date) + '</bdi></span></h3>' +
-    (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header><hr>' + slotsHtml(i);
+    (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header>' + slotsHtml(i);
 
   const fellowHtml = people.map(nameHtml).filter(Boolean).join('');
   const teacherHtml = teachers.map(nameHtml).filter(Boolean).join('');
@@ -718,9 +807,12 @@ function render() {
     return;
   }
   const { byIndex, shown, later } = built;
-  
+
+  box.style.setProperty('--n', String(shown.length || 1));
   box.innerHTML = shown.map(i => dayHtml(byIndex[i], i, shownStart, '')).join('');
   document.getElementById('xBody').innerHTML = examPanelHtml(shownStart, byIndex);
+  const examCount = document.querySelectorAll('#xBody .xlist li').length;
+  document.getElementById('xCount').textContent = examCount ? examCount + ' מבחנים' : '';
   document.getElementById('examPanel').hidden = false;
 }
 
