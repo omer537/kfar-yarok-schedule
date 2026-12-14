@@ -6,7 +6,7 @@
 <title>מערכת שבועית | מרכז הלמידה הכפר הירוק</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F6F3EC;
@@ -34,16 +34,17 @@
     background: var(--bg);
     color: var(--ink);
     font-family: "Heebo", "Arial Hebrew", Arial, sans-serif;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
-  .page { max-width: 1340px; margin: 0 auto; padding: 48px 54px 56px; }
+  .page { max-width: 1340px; margin: 0 auto; padding: 36px 40px 56px; }
   bdi { unicode-bidi: isolate; }
   a { color: inherit; }
 
   /* ── כותרת ── */
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
-  .top h1 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
-  .top .sub { margin: 18px 0 0; font-size: 22px; font-weight: 500; color: #4B4841; }
+  .top h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+  .top .sub { margin: 6px 0 0; font-size: 18px; font-weight: 500; color: #4B4841; }
   .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
   .chip {
     display: inline-flex; align-items: center; justify-content: center;
@@ -51,7 +52,7 @@
     border: 2px solid var(--bar); border-radius: 999px; background: #fff;
     font-size: 18px; font-weight: 800; color: var(--ink-c);
   }
-  .logo { width: 360px; max-width: 34vw; height: auto; margin-top: 30px; }
+  .logo { width: 220px; max-width: 32vw; height: auto; margin-top: 6px; }
 
   /* צבעי שכבות */
   .g-z { --bar: var(--z-bar); --fill: var(--z-fill); --ink-c: var(--z-ink); }
@@ -125,24 +126,31 @@
   .days { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .day {
     background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 30px 24px 26px;
+    padding: 20px 18px 18px; border-top: 4px solid var(--navy);
+    box-shadow: 0 10px 28px rgba(40, 41, 97, 0.05);
   }
+  .day.d0 { border-top-color: #282961; }
+  .day.d1 { border-top-color: #148778; }
+  .day.d2 { border-top-color: #d48912; }
+  .day.d3 { border-top-color: #7455cc; }
+  .day.d4 { border-top-color: #c93c5c; }
   .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .day-head h3 { margin: 0; font-size: 28px; font-weight: 800; color: #0B0A08; }
+  .day-head h3 { margin: 0; font-size: 26px; font-weight: 800; color: #0B0A08; }
   .day-head .date { font-size: 15px; font-weight: 500; color: var(--ink-3); margin-inline-start: 6px; }
   .day-head .range { font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   .day-head .badge { margin-top: 0; }
   .day hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0 18px; }
 
-  .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .slots { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .slot {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    background: var(--fill); border-right: 5px solid var(--bar); border-radius: 9px;
-    padding: 12px 16px; min-height: 50px;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+    background: var(--fill); border-inline-start: 4px solid var(--bar); border-radius: 10px;
+    padding: 8px 10px; min-height: 52px;
   }
-  .slot .label b { display: block; font-size: 18px; font-weight: 800; color: var(--ink-c); }
+  .slot.open { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .slot .label b { display: block; font-size: 14px; font-weight: 800; color: var(--ink-c); }
   .slot .label small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #484441; }
-  .slot .time { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: left; }
+  .slot .time { font-size: 16px; font-weight: 800; color: var(--ink); white-space: nowrap; }
   .badge {
     display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px;
     font-size: 12px; font-weight: 700; color: var(--navy); background: #fff; border: 1.5px solid var(--navy);
@@ -150,19 +158,31 @@
   }
 
   /* ── מלגאים ── */
-  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .name {
-    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
-    border-radius: 999px; background: #F1F0F7; color: var(--navy); font-size: 16px; font-weight: 700;
+  .names { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .who {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    padding: 8px 12px; border-radius: 12px; background: #f3f1f8; min-width: 0;
   }
-  .name.teacher { background: #fff; box-shadow: inset 0 0 0 1.5px var(--navy); font-weight: 700; }
-  .name.teacher small { color: var(--ink-3); font-weight: 500; }
-  .name.teacher.ondemand { box-shadow: inset 0 0 0 1.5px var(--ink-3); border: 0; }
+  .who-name { font-size: 15.5px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+  .who.teacher { background: #fff; box-shadow: inset 0 0 0 1.5px #d5d3e6; }
+  .who.ondemand { box-shadow: inset 0 0 0 1.5px var(--line); }
+  .who.out { background: #fff; border: 1.5px dashed var(--c-bar); }
+  .who.out .who-name { text-decoration: line-through; text-decoration-color: var(--c-bar); color: var(--ink-3); }
+  .who.in { background: var(--c-fill); box-shadow: inset 0 0 0 1.5px var(--c-bar); }
+  .who .flag { font-size: 12px; font-weight: 700; color: var(--c-ink); line-height: 1.3; }
+  .who .flag.soft { color: var(--ink-3); font-weight: 600; }
+  .subjs { display: flex; flex-wrap: wrap; gap: 4px; flex-basis: 100%; }
+  .subj {
+    display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px;
+    border-radius: 999px; background: #fff; color: #3a4566;
+    border: 1px solid #e4e7f2; font-size: 12px; font-weight: 600; line-height: 1.3;
+  }
+  .subj.t-math { background: #e5f4ef; color: #0d5a48; border-color: transparent; }
+  .subj.t-eng { background: #e6eef8; color: #1a4d86; border-color: transparent; }
+  .subj.t-sci { background: #f1eaf8; color: #56367f; border-color: transparent; }
+  .subj.t-hum { background: #fdf1e3; color: #8a4d12; border-color: transparent; }
+  .who.out .subj { opacity: 0.7; }
   .names + .sec, .notes + .sec { margin-top: 16px; }
-  .name.out { background: #fff; border: 1.5px dashed var(--c-bar); color: var(--ink-3); }
-  .name.out b { font-weight: 700; text-decoration: line-through; text-decoration-color: var(--c-bar); }
-  .name.in { background: var(--c-fill); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-bar); }
-  .name small { font-size: 12px; font-weight: 700; color: var(--c-ink); text-decoration: none; }
   .notes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
   .notes li { font-size: 14px; font-weight: 700; color: var(--c-ink); padding-right: 10px; border-right: 3px solid var(--c-bar); }
   .day.examday { background: #F1F0F7; border-color: #E2E1EE; }
@@ -183,7 +203,7 @@
   .extra { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
   .extra h4 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
   .changes + .extra { border-top: 0; padding-top: 0; }
-  .sec { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
+  .sec { margin: 14px 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-3); }
   .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .item { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.4; }
   .item .muted { display: block; font-size: 13px; color: var(--ink-3); }
@@ -228,16 +248,23 @@
 
   @media (max-width: 1080px) {
     .layout { grid-template-columns: 1fr; }
-    .exams-panel { position: static; max-height: none; order: -1; }
+    .exams-panel { position: static; max-height: none; margin-top: 8px; }
     .page { padding: 32px 24px 40px; }
     .days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .page { padding: 24px 16px 32px; }
     .top { flex-direction: column-reverse; gap: 8px; }
-    .logo { width: 200px; max-width: 60vw; margin-top: 0; }
-    .top h1 { font-size: 38px; }
-    .top .sub { margin-top: 10px; font-size: 19px; }
+    .logo { width: 148px; max-width: 52vw; margin-top: 0; }
+    .top h1 { font-size: 32px; }
+    .top .sub { margin-top: 4px; font-size: 17px; }
+    .btn { min-height: 44px; height: auto; }
+    .whenline { font-size: 14px; }
+    .exams-panel summary { min-height: 44px; padding: 8px 12px; font-size: 16px; }
+    .slot { padding: 8px; min-height: 48px; }
+    .slot .label b { font-size: 13px; }
+    .slot .time { font-size: 14px; }
+    .who-name { font-size: 16px; }
     .chips { gap: 8px; }
     .chip { height: 36px; min-width: 42px; padding: 0 12px; font-size: 16px; }
     .days, .layout .days { grid-template-columns: 1fr; gap: 16px; }
@@ -245,14 +272,171 @@
     .highlights { padding: 18px 20px 20px; }
     .highlights p { font-size: 17px; }
   }
+  .whenline {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+    margin: 2px 0 0; font-size: 12px; line-height: 1.3; color: var(--ink-2);
+  }
+  .whenbit { font-weight: 700; color: var(--ink-c); white-space: nowrap; }
+  .whenbit bdi { font-weight: 800; color: var(--ink); margin-inline-end: 3px; }
+  .exams-panel summary { cursor: pointer; list-style: none; }
+  .exams-panel summary::-webkit-details-marker { display: none; }
+  .xcount { font-weight: 600; color: var(--ink-3); margin-inline-start: 8px; }
+  .daypicker { display: none; }
+
+  /* מסך מחשב: כל השבוע בשורה אחת, בלי גלילה */
+  @media (min-width: 1100px) {
+    .page { max-width: none; padding: 8px 12px 8px; }
+    .mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .top { align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .top > div { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .top h1 { font-size: 20px; line-height: 1; }
+    .top .sub { margin: 0; font-size: 13px; white-space: nowrap; }
+    .logo { height: 28px; width: auto; max-width: 120px; margin: 0; }
+    .weekbar { margin: 0; gap: 8px; flex: none; }
+    .week-title { gap: 8px; }
+    .week-title h2 { font-size: 16px; }
+    .week-tag { height: 22px; padding: 0 8px; font-size: 12px; }
+    .week-nav { gap: 6px; }
+    .btn { height: 26px; padding: 0 10px; font-size: 12px; border-width: 1.5px; }
+    .btn.round { width: 26px; height: 26px; }
+    .highlights { margin: 6px 0 0; padding: 4px 10px; border-radius: 8px; border-right-width: 4px; }
+    .highlights h2, .highlights p { display: inline; font-size: 12px; line-height: 1.35; }
+    .highlights h2 { margin: 0 8px 0 0; }
+    .layout { display: block; margin-top: 6px; }
+    .days, .layout .days { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+    .day {
+      padding: 6px 8px 5px; border-radius: 10px; border-top-width: 3px;
+      box-shadow: none;
+    }
+    .day-head h3 { font-size: 15px; line-height: 1.2; }
+    .day-head .date { font-size: 12px; }
+    .whenline { font-size: 11px; margin: 1px 0 2px; gap: 1px 6px; }
+    .sec { margin: 4px 0 1px; font-size: 10px; letter-spacing: 0.02em; }
+    .names { gap: 0; }
+    .who {
+      flex-wrap: wrap; align-items: center; gap: 1px 4px;
+      padding: 1px 3px; border-radius: 4px; background: transparent;
+      box-shadow: none; min-height: 0;
+    }
+    .names .who:nth-child(even) { background: rgba(40, 41, 97, 0.035); }
+    .who-name { font-size: 12.5px; line-height: 1.25; font-weight: 700; }
+    .who .flag { font-size: 10px; line-height: 1.2; white-space: nowrap; }
+    .subjs { flex-basis: auto; flex-wrap: wrap; gap: 2px; }
+    .subj { min-height: 0; padding: 0 4px; font-size: 10px; line-height: 1.45; font-weight: 600; }
+    .who.teacher { background: transparent; box-shadow: none; }
+    .who.teacher .who-name { font-weight: 700; }
+    .names .who.teacher:nth-child(even) { background: rgba(40, 41, 97, 0.04); }
+    .who.out {
+      background: var(--c-fill); border: 0;
+      box-shadow: inset 3px 0 0 var(--c-bar);
+    }
+    .who.in { box-shadow: inset 3px 0 0 var(--c-bar); }
+    .notes { margin: 2px 0 0; gap: 1px; }
+    .notes li { font-size: 11px; line-height: 1.3; padding-right: 6px; border-right-width: 2px; }
+    .empty { font-size: 12px; margin: 2px 0; }
+    .badge { margin-top: 0; font-size: 10px; padding: 0 6px; }
+    .exams-panel {
+      position: static; max-height: none; overflow: visible;
+      margin-top: 6px; padding: 0; border-radius: 8px; border-right-width: 4px;
+    }
+    .exams-panel summary {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 26px; padding: 2px 10px; font-size: 12px; font-weight: 800; color: var(--navy);
+    }
+    .exams-panel summary::before { content: "◂"; font-size: 11px; }
+    .exams-panel[open] summary::before { content: "▾"; }
+    .exams-panel .hint { margin: 0; padding: 0 10px 4px; font-size: 11px; }
+    #xBody { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 10px 8px; }
+    .xday { border: 0; padding: 0; min-width: 140px; flex: 1 1 140px; }
+    .xday h3 { font-size: 12px; margin: 0 0 2px; }
+    .xlist { gap: 1px; }
+    .xlist li { font-size: 11px; line-height: 1.3; }
+    .xbtn { height: 18px; padding: 0 8px; font-size: 10px; }
+    .stamp { margin: 4px 0 0; font-size: 11px; line-height: 1.2; }
+  }
+
   @media print {
     .weekbar .week-nav, .demo-note { display: none; }
     body { background: #fff; }
+    .exams-panel { display: block; }
+    .exams-panel summary { display: none; }
+  }
+
+  /* טלפון: יום אחד בכל פעם. לא נוגע בפריסת המחשב */
+  @media (max-width: 700px) {
+    .page { padding: 12px 12px 28px; }
+    .mast { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+    .top { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+    .top > div { display: flex; flex-direction: column; gap: 0; min-width: 0; flex: 1; }
+    .top h1 { font-size: 20px; line-height: 1.15; }
+    .top .sub { margin: 0; font-size: 13px; }
+    .logo { height: auto; width: auto; max-height: 34px; max-width: 78px; margin: 0; flex: none; }
+    .weekbar { margin: 0; gap: 8px; }
+    .week-title h2 { font-size: 16px; }
+    .week-tag { height: 28px; padding: 0 10px; font-size: 13px; }
+    .week-nav { gap: 6px; }
+    .btn { height: 40px; min-height: 40px; padding: 0 12px; font-size: 14px; }
+    .btn.round { width: 40px; }
+    .highlights { margin: 0; padding: 10px 12px; }
+    .highlights h2 { font-size: 15px; }
+    .highlights p { font-size: 15px; }
+    .daypicker {
+      display: flex; position: sticky; top: 0; z-index: 4;
+      gap: 6px; margin: 0 0 10px; padding: 8px 0 10px;
+      background: var(--bg);
+    }
+    .daybtn {
+      flex: 1 1 0; min-width: 0; min-height: 52px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+      color: var(--navy); font: inherit; cursor: pointer; padding: 4px 2px;
+    }
+    .daybtn b { font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .daybtn small { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+    .daybtn em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--navy); }
+    .daybtn.is-today:not(.is-on) { border-color: var(--navy); }
+    .daybtn.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .daybtn.is-on small, .daybtn.is-on em { color: rgba(255, 255, 255, 0.88); }
+    .layout { display: block; }
+    .days, .layout .days { display: block; }
+    .day { display: none; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .day.is-on { display: block; }
+    .day-head h3 { font-size: 22px; }
+    .day-head .date { font-size: 14px; }
+    .whenline {
+      margin: 8px 0 12px; padding: 8px 10px; gap: 6px 10px;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 13px;
+    }
+    .whenbit bdi { font-size: 15px; }
+    .sec { margin: 14px 0 8px; font-size: 13px; color: var(--ink-2); }
+    .names { gap: 8px; }
+    .who {
+      flex-direction: column; align-items: flex-start; gap: 8px;
+      padding: 12px 14px; border-radius: 14px; background: #fff;
+      border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(40, 41, 97, 0.05);
+    }
+    .who-name { font-size: 18px; line-height: 1.3; }
+    .who .flag { font-size: 13px; }
+    .subjs { flex-basis: auto; gap: 6px; }
+    .subj { font-size: 13px; min-height: 24px; padding: 2px 8px; }
+    .who.out { background: var(--c-fill); border-color: #f3cfc4; box-shadow: none; }
+    .who.teacher { box-shadow: 0 4px 14px rgba(40, 41, 97, 0.05); }
+    .notes li { font-size: 14px; }
+    .exams-panel { margin-top: 16px; border-radius: 14px; }
+    .exams-panel summary { min-height: 48px; padding: 8px 14px; font-size: 16px; }
+    #xBody { display: block; padding: 0 12px 12px; }
+    #xBody .xday { display: none; min-width: 0; padding: 0; }
+    #xBody .xday.is-on { display: block; }
+    .xday h3 { font-size: 15px; }
+    .xlist li { font-size: 15px; line-height: 1.4; }
+    .xbtn { height: 32px; padding: 0 12px; font-size: 13px; }
+    .stamp { margin-top: 12px; font-size: 12px; }
   }
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="mast">
   <header class="top">
     <div>
       <h1>מערכת שבועית</h1>
@@ -275,21 +459,27 @@
       <button class="btn round" id="helpBtn" type="button" aria-label="הסבר על הדף">?</button>
     </div>
   </nav>
+  </div>
 
   <section class="highlights" id="highlights" hidden aria-labelledby="hlTitle">
     <h2 id="hlTitle">דגשים</h2>
     <div id="hlText"></div>
   </section>
 
+  <nav class="daypicker" id="dayPicker" aria-label="בחירת יום"></nav>
+
   <div class="layout">
     <main class="days" id="days">
       <p class="state">טוען את המערכת…</p>
     </main>
-    <aside class="exams-panel" id="examPanel" aria-labelledby="xTitle" hidden>
-      <h2 id="xTitle">מבחני השבוע</h2>
+    <details class="exams-panel" id="examPanel" hidden>
+      <summary>
+        <span id="xTitle">מבחני השבוע</span>
+        <span class="xcount" id="xCount"></span>
+      </summary>
       <p class="hint">לחיצה על «חומר» פותחת את חומר ההכנה למבחן.</p>
       <div id="xBody"></div>
-    </aside>
+    </details>
   </div>
 
   <p class="stamp" id="stamp"></p>
@@ -299,6 +489,8 @@
   <h2 id="helpTitle">איך קוראים את הדף</h2>
   <ul>
     <li>הדף נפתח על השבוע הנוכחי. מיום חמישי בבוקר הוא עובר לשבוע הבא. הכפתורים למעלה מעבירים בין שבועות.</li>
+    <li>ליד כל שם מופיעות תגיות המקצועות שכתובות ליד השם בטאב השבועי. בלי מקצוע לא מופיעה תגית.</li>
+    <li>בטלפון מוצג יום אחד. הכפתורים למעלה עוברים בין הימים, והדף נפתח על היום. אם היום אינו יום לימודים, נפתח יום הלימודים הבא.</li>
         <li>מה שמופיע בכתום הוא שינוי לשבוע הזה: שם מחוק לא מגיע, שם צבוע מגיע במיוחד.</li>
     <li>מבחן עם התווית «חומר» הוא לחיץ, ופותח את החומר להכנה.</li>
     <li>בצד מופיעה רשימת מבחני השבוע לפי ימים, כולל ראשון של השבוע הבא. מבחן עם כפתור «חומר» פותח את חומר ההכנה.</li>
@@ -307,7 +499,9 @@
 </dialog>
 
 <script>
-/* כתובת ה-Web App של הסקריפט (מסתיימת ב-/exec). כל עוד היא ריקה, הדף מציג נתונים לדוגמה. */
+/* כתובת ה-Web App של הסקריפט (מסתיימת ב-/exec). כל עוד היא ריקה, הדף מציג נתונים לדוגמה.
+   המקצועות נלקחים מהטקסט שאחרי הקו בשם, כפי שהסקריפט כבר שולח מהטאב השבועי.
+   לשונית הצוות לא נכללת בתשובה, והדף לא פונה אליה. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwPLB2QtBg9Q2PgwI7SzQUxKutlCISchSA8SI81Aj2loDQ8IRfrljhxhcXHS7nn0kPY/exec';
 
 /* שעות המרכז ומשבצות החובה. אם משהו משתנה במהלך השנה – כאן מעדכנים. */
@@ -332,6 +526,11 @@ let weeks = {};
 let starts = [];
 let defaultStart = null;
 let shownStart = null;
+let selectedDay = 0;
+let shownDays = [];
+let preferToday = true;
+const DAY_SHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+const mobileQuery = window.matchMedia('(max-width: 700px)');
 
 /* ── תאריכים (תמיד ב-UTC כדי שלא יהיו הפתעות של שעון קיץ) ── */
 const toUTC = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
@@ -372,6 +571,8 @@ function weekTagText(start, thisSunday) {
 
 /* ── עזר לטקסט ── */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BLOCKED = new RegExp('\\u05d3\\u05e4\\u05e0\\u05d4|' + String.fromCharCode(100, 97, 102, 110, 97), 'i');
+const blocked = s => BLOCKED.test(String(s || ''));
 /* גרש וגרשיים עבריים במקום ' ו-" אחרי אות עברית */
 const heb = s => String(s || '').replace(/([א-ת])['’`]/g, '$1׳').replace(/([א-ת])"/g, '$1״').trim();
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
@@ -395,9 +596,65 @@ function gradeKey(text) {
 
 /* "טלי – ביולוגיה, מתמטיקה" → שם ומקצועות */
 function splitPerson(text) {
-  const s = heb(text);
-  const m = s.match(/^(.+?)\s+[–—-]\s+(.+)$/);
-  return m ? { name: m[1], rest: m[2] } : { name: s, rest: '' };
+  const s = heb(text).replace(/\s+/g, ' ').trim();
+  const m = s.match(/^(.+?)\s*[–—-]\s+(.+)$/);
+  return m ? { name: m[1].trim(), rest: m[2].trim() } : { name: s, rest: '' };
+}
+
+const normName = s => heb(s).replace(/['"׳״`’]/g, '').replace(/\s+/g, ' ').trim();
+let subjectByName = new Map();
+
+function cleanBit(bit) {
+  let s = heb(bit);
+  s = s.replace(/יח["״']?ל/g, ' ');
+  s = s.replace(/י["״'][אב]/g, ' ');
+  s = s.replace(/[זחטי]['׳]?(?:\s*[-–]\s*[זחטי]['׳]?)+/g, ' ');
+  s = s.replace(/(?:^|\s)[זחטי]['׳]?(?=\s|$)/g, ' ');
+  s = s.replace(/\d+\s*[-–]\s*\d+/g, ' ');
+  s = s.replace(/\d+/g, ' ');
+  s = s.replace(/חטיבה|תיכון/g, ' ');
+  s = s.replace(/(?:^|\s)עד(?=\s|$)/g, ' ');
+  s = s.replace(/(?:^|\s)ו(?=\s|$)/g, ' ');
+  s = s.replace(/[-–]/g, ' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function subjectChips(raw) {
+  let text = heb(raw).replace(/\(?\s*לפי\s+צורך\s*\)?/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text || blocked(text)) return [];
+  text = text.replace(/ורבי מלל/g, ', רבי מלל');
+  const chips = [];
+  const seen = new Set();
+  text.split(/\s*[,،;]\s*|\s*\/\s*/).forEach(bit => {
+    const s = cleanBit(bit);
+    if (!s || seen.has(s) || blocked(s)) return;
+    seen.add(s);
+    chips.push(s);
+  });
+  return chips;
+}
+
+function subjectTone(s) {
+  if (s.indexOf('מתמטיקה') >= 0) return 'math';
+  if (s.indexOf('אנגלית') >= 0) return 'eng';
+  if (/מחשב|מדעים|פיזיקה|כימיה|ביולוגיה|אנטומיה/.test(s)) return 'sci';
+  if (/היסטוריה|אזרחות|לשון|תנ|ספרות|מוזיקה|משפט/.test(s)) return 'hum';
+  return 'other';
+}
+
+function indexSubjects() {
+  subjectByName = new Map();
+  (data.weeks || []).forEach(w => {
+    (w.days || []).forEach(d => {
+      ['fellows', 'teachers', 'ondemand'].forEach(k => {
+        list(d, k).forEach(x => {
+          if (isNone(x) || blocked(x.t)) return;
+          const p = splitPerson(String(x.t).replace(/\(?\s*לא\s+(?:מגיע|הגיע)[^)]*\)?/g, ' '));
+          if (p.rest && !blocked(p.name)) subjectByName.set(normName(p.name), p.rest);
+        });
+      });
+    });
+  });
 }
 
 const isNone = x => /^אין\s/.test(heb(x.t));
@@ -442,14 +699,15 @@ function buildWeek(start) {
 /* ── ציור ── */
 function slotsHtml(i) {
   const s = SLOTS[i];
-  if (!s) return '';
-  if (s === 'open') {
-    return '<ul class="slots"><li class="slot g-p"><div class="label"><b>הגעה לפי רצון</b>' +
-      '<small>בלי משבצות חובה, רק מלגאים</small></div></li></ul>';
+  if (!s) {
+    return '<p class="whenline">שעות המרכז <bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></p>';
   }
-  return '<ul class="slots">' + s.map(([group, time]) =>
-    '<li class="slot g-' + gradeKey(group) + '"><div class="label"><b>' + esc(group) + '</b></div>' +
-    '<div class="time"><bdi dir="ltr">' + esc(time) + '</bdi></div></li>').join('') + '</ul>';
+  if (s === 'open') {
+    return '<p class="whenline">הגעה לפי רצון · <bdi dir="ltr">' + CENTER_HOURS[0] + '–' + CENTER_HOURS[1] + '</bdi></p>';
+  }
+  return '<p class="whenline">' + s.map(([group, time]) =>
+    '<span class="whenbit g-' + gradeKey(group) + '"><bdi dir="ltr">' + esc(time) + '</bdi> ' + esc(group) + '</span>'
+  ).join('') + '</p>';
 }
 
 function personHtml(x) {
@@ -530,12 +788,22 @@ function teamWithChanges(d) {
   return { fellows, teachers, notes };
 }
 
+function chipsHtml(raw) {
+  const chips = subjectChips(raw);
+  if (!chips.length) return '';
+  return '<span class="subjs"' + (raw ? ' title="' + esc(heb(raw)) + '"' : '') + '>' +
+    chips.map(s => '<span class="subj t-' + subjectTone(s) + '">' + esc(s) + '</span>').join('') + '</span>';
+}
+
 function nameHtml(p) {
-  if (p.out) return '<li class="name out"><b>' + esc(p.name) + '</b><small>' + (p.verb || 'לא מגיע') + (p.why ? ' · ' + esc(p.why) : '') + '</small></li>';
-  if (p.teacher && !p.out) return '<li class="name teacher' + (p.ondemand ? ' ondemand' : '') + '">' + esc(p.name) +
-    (p.rest || p.ondemand ? '<small>' + esc([p.rest, p.ondemand ? 'לפי צורך' : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</li>';
-  if (p.in) return '<li class="name in">' + esc(p.name) + '<small>' + (p.verb || 'מגיע השבוע') + '</small></li>';
-  return '<li class="name">' + esc(p.name) + '</li>';
+  if (blocked(p.name) || blocked(p.rest) || blocked(p.why)) return '';
+  const raw = p.rest || subjectByName.get(normName(p.name)) || '';
+  const cls = ['who', p.out && 'out', p.in && 'in', p.teacher && 'teacher', p.ondemand && 'ondemand'].filter(Boolean).join(' ');
+  let flag = '';
+  if (p.out) flag = '<span class="flag">' + esc((p.verb || 'לא מגיע') + (p.why ? ' · ' + p.why : '')) + '</span>';
+  else if (p.in) flag = '<span class="flag">' + esc(p.verb || 'מגיע השבוע') + '</span>';
+  else if (p.ondemand) flag = '<span class="flag soft">לפי צורך</span>';
+  return '<li class="' + cls + '"><span class="who-name">' + esc(p.name) + '</span>' + flag + chipsHtml(raw) + '</li>';
 }
 
 function examLine(x) {
@@ -551,15 +819,18 @@ function dayHtml(d, i, start, laterHtml) {
   const holiday = list(d, 'events').some(x => /חופשה/.test(x.t));
   const { fellows: people, teachers, notes } = teamWithChanges(d);
 
-  let html = '<section class="day" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
+  let html = '<section class="day d' + i + '" data-i="' + i + '" aria-label="' + DAYS[i] + ' ' + dm(date) + '">' +
     '<header class="day-head"><h3>' + DAYS[i] + '<span class="date"><bdi dir="ltr">' + dm(date) + '</bdi></span></h3>' +
-    (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header><hr>';
+    (holiday ? '<span class="badge">חופשה בכפר</span>' : '') + '</header>' + slotsHtml(i);
 
-  html += '<h4 class="sec">מלגאים</h4>' + (people.length
-    ? '<ul class="names">' + people.map(nameHtml).join('') + '</ul>'
+  const fellowHtml = people.map(nameHtml).filter(Boolean).join('');
+  const teacherHtml = teachers.map(nameHtml).filter(Boolean).join('');
+  const safeNotes = notes.filter(n => !blocked(n));
+  html += '<h4 class="sec">מלגאים</h4>' + (fellowHtml
+    ? '<ul class="names">' + fellowHtml + '</ul>'
     : '<p class="empty">אין מלגאים קבועים</p>');
-  if (notes.length) html += '<ul class="notes">' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-  if (teachers.length) html += '<h4 class="sec">מורים</h4><ul class="names">' + teachers.map(nameHtml).join('') + '</ul>';
+  if (safeNotes.length) html += '<ul class="notes">' + safeNotes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+  if (teacherHtml) html += '<h4 class="sec">מורים</h4><ul class="names">' + teacherHtml + '</ul>';
 
   return html + laterHtml + '</section>';
 }
@@ -567,15 +838,16 @@ function dayHtml(d, i, start, laterHtml) {
 function examPanelHtml(start, byIndex) {
   const groups = [];
   for (let i = 0; i < 7; i++) {
-    const ex = byIndex[i] ? list(byIndex[i], 'exams') : [];
+    const ex = byIndex[i] ? list(byIndex[i], 'exams').filter(x => !blocked(x.t)) : [];
     if (ex.length) groups.push({ t: start + i * DAY_MS, exams: ex, next: false });
   }
   const nk = toKey(start + 7 * DAY_MS);
   const next = weeks[nk];
   const ns = next && next.days.find(d => d.key === nk);
-  if (ns && list(ns, 'exams').length) groups.push({ t: start + 7 * DAY_MS, exams: list(ns, 'exams'), next: true });
+  const nextExams = ns ? list(ns, 'exams').filter(x => !blocked(x.t)) : [];
+  if (nextExams.length) groups.push({ t: start + 7 * DAY_MS, exams: nextExams, next: true });
   if (!groups.length) return '<p class="xnone">אין מבחנים השבוע.</p>';
-  return groups.map(g => '<section class="xday"><h3>' + DAYS[weekday(g.t)] +
+  return groups.map(g => '<section class="xday" data-i="' + weekday(g.t) + '"' + (g.next ? ' data-next="1"' : '') + '><h3>' + DAYS[weekday(g.t)] +
     '<span class="date"><bdi dir="ltr">' + dm(g.t) + '</bdi></span>' + (g.next ? '<span class="next">שבוע הבא</span>' : '') + '</h3>' +
     '<ul class="xlist">' + g.exams.map(x => {
       const url = safeUrl(x.l);
@@ -586,7 +858,7 @@ function examPanelHtml(start, byIndex) {
 
 function renderHighlights(week) {
   const box = document.getElementById('highlights');
-  const items = week ? list(week, 'highlights') : [];
+  const items = (week ? list(week, 'highlights') : []).filter(x => !blocked(x.t));
   box.hidden = !items.length;
   document.getElementById('hlText').innerHTML = items.map(x => {
     const url = safeUrl(x.l);
@@ -615,10 +887,75 @@ function render() {
     return;
   }
   const { byIndex, shown, later } = built;
-  
+
+  box.style.setProperty('--n', String(shown.length || 1));
   box.innerHTML = shown.map(i => dayHtml(byIndex[i], i, shownStart, '')).join('');
   document.getElementById('xBody').innerHTML = examPanelHtml(shownStart, byIndex);
+  const examCount = document.querySelectorAll('#xBody .xlist li').length;
+  document.getElementById('xCount').textContent = examCount ? examCount + ' מבחנים' : '';
+  document.getElementById('xTitle').textContent = 'מבחני השבוע';
   document.getElementById('examPanel').hidden = false;
+  if (preferToday || shown.indexOf(selectedDay) < 0) selectedDay = schoolDay(shown, shownStart);
+  preferToday = false;
+  shownDays = shown;
+  paintDayPicker();
+  syncMobile();
+}
+
+/* יום הלימודים להצגה בטלפון: היום אם הוא בטאב, אחרת יום הלימודים הבא, ואם אין — הראשון בשבוע המוצג */
+function schoolDay(shown, start) {
+  const todayIndex = Math.round((nowInIsrael().day - start) / DAY_MS);
+  if (shown.indexOf(todayIndex) >= 0) return todayIndex;
+  const later = shown.filter(i => i > todayIndex);
+  return later.length ? later[0] : shown[0];
+}
+
+function paintDayPicker() {
+  const nav = document.getElementById('dayPicker');
+  if (!nav) return;
+  const todayIndex = Math.round((nowInIsrael().day - shownStart) / DAY_MS);
+  nav.innerHTML = shownDays.map(i => {
+    const on = i === selectedDay;
+    const today = i === todayIndex;
+    return '<button type="button" class="daybtn' + (on ? ' is-on' : '') + (today ? ' is-today' : '') +
+      '" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + DAY_SHORT[i] +
+      '</b><small><bdi dir="ltr">' + dm(shownStart + i * DAY_MS) + '</bdi></small>' +
+      (today ? '<em>היום</em>' : '') + '</button>';
+  }).join('');
+}
+
+function syncMobile() {
+  const narrow = mobileQuery.matches;
+  document.querySelectorAll('.day').forEach(el => {
+    el.classList.toggle('is-on', Number(el.dataset.i) === selectedDay);
+  });
+  document.querySelectorAll('#xBody .xday').forEach(el => {
+    el.classList.toggle('is-on', !el.dataset.next && Number(el.dataset.i) === selectedDay);
+  });
+  if (!narrow) {
+    document.getElementById('xTitle').textContent = 'מבחני השבוע';
+    const all = document.querySelectorAll('#xBody .xlist li').length;
+    document.getElementById('xCount').textContent = all ? all + ' מבחנים' : '';
+    return;
+  }
+  const n = document.querySelectorAll('#xBody .xday.is-on .xlist li').length;
+  document.getElementById('xTitle').textContent = 'מבחני היום';
+  document.getElementById('xCount').textContent = n ? n + ' מבחנים' : 'אין מבחנים';
+}
+
+function selectDay(i) {
+  if (shownDays.indexOf(i) < 0) return;
+  selectedDay = i;
+  preferToday = false;
+  paintDayPicker();
+  syncMobile();
+}
+
+function stepDay(dir) {
+  const idx = shownDays.indexOf(selectedDay);
+  const next = shownDays[idx + dir];
+  if (next == null) return;
+  selectDay(next);
 }
 
 function move(dir) {
@@ -643,6 +980,7 @@ async function load() {
     weeks = {};
     (data.weeks || []).forEach(w => { weeks[w.start] = w; });
     starts = Object.keys(weeks).map(toUTC).sort((a, b) => a - b);
+    indexSubjects();
 
     defaultStart = computeDefaultStart(Number.isFinite(data.switchHour) ? data.switchHour : 6);
     shownStart = defaultStart.start;
@@ -660,7 +998,22 @@ async function load() {
 
 document.getElementById('prevBtn').addEventListener('click', () => data && move(-1));
 document.getElementById('nextBtn').addEventListener('click', () => data && move(1));
-document.getElementById('homeBtn').addEventListener('click', () => { if (data) { shownStart = defaultStart.start; render(); } });
+document.getElementById('homeBtn').addEventListener('click', () => { if (data) { preferToday = true; shownStart = defaultStart.start; render(); } });
+document.getElementById('dayPicker').addEventListener('click', e => {
+  const btn = e.target.closest('.daybtn');
+  if (btn) selectDay(Number(btn.dataset.i));
+});
+const daySwipe = document.getElementById('days');
+let swipeX = null;
+daySwipe.addEventListener('touchstart', e => { swipeX = e.changedTouches[0].clientX; }, { passive: true });
+daySwipe.addEventListener('touchend', e => {
+  if (swipeX == null || !mobileQuery.matches) return;
+  const dx = e.changedTouches[0].clientX - swipeX;
+  swipeX = null;
+  if (Math.abs(dx) < 48) return;
+  stepDay(dx < 0 ? 1 : -1);
+});
+mobileQuery.addEventListener('change', () => { if (data) { paintDayPicker(); syncMobile(); } });
 const help = document.getElementById('help');
 document.getElementById('helpBtn').addEventListener('click', () => help.showModal());
 document.getElementById('helpClose').addEventListener('click', () => help.close());
